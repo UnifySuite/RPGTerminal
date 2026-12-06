@@ -1,8 +1,8 @@
-﻿; Script de Inno Setup para RPG Terminal (Media Hub)
+﻿; Script de Inno Setup para RPG Terminal (UnifySuite)
 #define MyAppName "RPG Terminal"
 #define MyAppVersion "1.0.0"
-#define MyAppPublisher "Media Hub (Alan Dave)"
-#define MyAppURL "https://github.com/Media-Hub-Site/RPGTerminal"
+#define MyAppPublisher "UnifySuite (Alan Dave)"
+#define MyAppURL "https://github.com/UnifySuite/RPGTerminal"
 #define MyAppExeName "RPGTerminal.exe"
 
 [Setup]
@@ -23,8 +23,8 @@ PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=Output
-OutputBaseFilename=MediaHub-RPGTerminal-Setup
-SetupIconFile=assets\hub\Media-Hub.ico
+OutputBaseFilename=UnifySuite-RPGTerminal-Setup
+SetupIconFile=assets\hub\UnifySuite.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

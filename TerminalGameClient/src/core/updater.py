@@ -19,10 +19,10 @@ from typing import Any, Dict, Optional, Tuple
 
 APP_NAME = "RPG Terminal"
 APP_ID = "rpg_terminal"
-GITHUB_REPO = "Media-Hub-Site/RPGTerminal"
+GITHUB_REPO = "UnifySuite/RPGTerminal"
 DEFAULT_VERSION = '1.1.5'
-FALLBACK_SETUP_ASSET = "MediaHub-RPGTerminal-Setup.exe"
-FALLBACK_ZIP_ASSET = "MediaHub-RPGTerminal.zip"
+FALLBACK_SETUP_ASSET = "UnifySuite-RPGTerminal-Setup.exe"
+FALLBACK_ZIP_ASSET = "UnifySuite-RPGTerminal.zip"
 
 API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 RELEASES_LATEST_URL = f"https://github.com/{GITHUB_REPO}/releases/latest"
@@ -42,7 +42,7 @@ def _build_ssl_context() -> ssl.SSLContext:
 
 def _request_headers() -> Dict[str, str]:
     headers = {
-        "User-Agent": f"MediaHub-{APP_ID}-Updater",
+        "User-Agent": f"UnifySuite-{APP_ID}-Updater",
         "Accept": "application/vnd.github+json",
     }
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
@@ -53,7 +53,7 @@ def _request_headers() -> Dict[str, str]:
 
 def _get_hub_apps_dir() -> str:
     home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-    return os.path.normcase(os.path.abspath(os.path.join(home, ".mediahub", "apps")))
+    return os.path.normcase(os.path.abspath(os.path.join(home, ".unifysuite", "apps")))
 
 
 def is_portable_launcher_install() -> bool:
@@ -197,7 +197,7 @@ def _launch_portable_zip_updater(zip_path: str, target_version: str) -> None:
     exe_path = os.path.abspath(sys.executable)
     pid = os.getpid()
     home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-    installed_json = os.path.join(home, ".mediahub", "installed_versions.json")
+    installed_json = os.path.join(home, ".unifysuite", "installed_versions.json")
     script_path = os.path.join(tempfile.gettempdir(), f"mh_update_{APP_ID}_{pid}.ps1")
     ps_script = f"""$ErrorActionPreference = 'SilentlyContinue'
 $pidToWait = {pid}
@@ -236,7 +236,7 @@ Remove-Item -Path $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyConti
 
 def check_and_prompt_update() -> None:
     """Verifica actualizaciones al inicio de la terminal y ofrece instalar antes de jugar."""
-    if os.environ.get("MEDIAHUB_LAUNCHED_BY_HUB") == "1" or os.environ.get("MEDIAHUB_DISABLE_UPDATER") == "1":
+    if os.environ.get("UNIFYSUITE_LAUNCHED_BY_HUB") == "1" or os.environ.get("UNIFYSUITE_DISABLE_UPDATER") == "1":
         return
 
     try:
@@ -276,7 +276,7 @@ def check_and_prompt_update() -> None:
     save_path = os.path.join(tempfile.gettempdir(), info.get("asset_name") or FALLBACK_SETUP_ASSET)
     print(f"Descargando {info['asset_name']}...")
     try:
-        req = urllib.request.Request(info["download_url"], headers={"User-Agent": f"MediaHub-{APP_ID}-Updater"})
+        req = urllib.request.Request(info["download_url"], headers={"User-Agent": f"UnifySuite-{APP_ID}-Updater"})
         with urllib.request.urlopen(req, timeout=30, context=_build_ssl_context()) as resp:
             total = int(resp.headers.get("Content-Length") or 0)
             done = 0

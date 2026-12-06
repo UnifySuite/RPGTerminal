@@ -89,7 +89,7 @@ exe = EXE(
     strip=False,
     upx=True,
     console=True,
-    icon='assets/hub/Media-Hub.ico',
+    icon='assets/hub/UnifySuite.ico',
 )
 
 coll = COLLECT(

@@ -1,4 +1,4 @@
-name: Build and Release MediaHub-RPGTerminal
+name: Build and Release UnifySuite-RPGTerminal
 
 on:
   push:
@@ -56,8 +56,8 @@ jobs:
       - name: Sign Executable Binary (Code Signing)
         shell: pwsh
         env:
-          MEDIAHUB_CERT_BASE64: ${{ secrets.MEDIAHUB_CERT_BASE64 }}
-          MEDIAHUB_CERT_PASSWORD: ${{ secrets.MEDIAHUB_CERT_PASSWORD }}
+          UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
+          UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
           if (Test-Path "dist\RPGTerminal\RPGTerminal.exe") {
             .\scripts\sign_binary.ps1 -FilePath "dist\RPGTerminal\RPGTerminal.exe"
@@ -68,7 +68,7 @@ jobs:
 
       - name: Compress Build to ZIP
         run: |
-          Compress-Archive -Path "dist\RPGTerminal\*" -DestinationPath "MediaHub-RPGTerminal.zip" -Force
+          Compress-Archive -Path "dist\RPGTerminal\*" -DestinationPath "UnifySuite-RPGTerminal.zip" -Force
 
       - name: Update Inno Setup AppVersion
         shell: pwsh
@@ -87,13 +87,13 @@ jobs:
       - name: Sign Inno Setup Installer
         shell: pwsh
         env:
-          MEDIAHUB_CERT_BASE64: ${{ secrets.MEDIAHUB_CERT_BASE64 }}
-          MEDIAHUB_CERT_PASSWORD: ${{ secrets.MEDIAHUB_CERT_PASSWORD }}
+          UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
+          UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "Output\MediaHub-RPGTerminal-Setup.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "Output\MediaHub-RPGTerminal-Setup.exe"
+          if (Test-Path "Output\UnifySuite-RPGTerminal-Setup.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "Output\UnifySuite-RPGTerminal-Setup.exe"
           } else {
-            Write-Error "No se encontró el instalador a firmar: Output\MediaHub-RPGTerminal-Setup.exe"
+            Write-Error "No se encontró el instalador a firmar: Output\UnifySuite-RPGTerminal-Setup.exe"
             exit 1
           }
 
@@ -101,10 +101,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: MediaHub-RPGTerminal ${{ steps.tag_name.outputs.TAG }}
+          name: UnifySuite-RPGTerminal ${{ steps.tag_name.outputs.TAG }}
           files: |
-            MediaHub-RPGTerminal.zip
-            Output/MediaHub-RPGTerminal-Setup.exe
+            UnifySuite-RPGTerminal.zip
+            Output/UnifySuite-RPGTerminal-Setup.exe
           draft: false
           prerelease: false
           generate_release_notes: true

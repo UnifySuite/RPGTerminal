@@ -39,7 +39,7 @@ def play_intro_animation():
     """
     Reproduce la pantalla de título completa con Asciimatics:
     - Logo gigante con tipografía Figlet + estrellas/partículas
-    - Subtítulo oficial MediaHub
+    - Subtítulo oficial UnifySuite
     - Texto interactivo animado: '[ Presiona ENTER para comenzar ]'
     - Espera la pulsación de ENTER/Espacio directamente dentro de la animación
     """
@@ -59,7 +59,7 @@ def play_intro_animation():
                 effects.append(Stars(screen, 45))
 
             title_renderer = FigletText("RPG TERMINAL", font="slant")
-            sub_renderer = StaticRenderer(["═══ MEDIAHUB RETRO BATTLE EDITION ═══"])
+            sub_renderer = StaticRenderer(["═══ UNIFYSUITE RETRO BATTLE EDITION ═══"])
             enter_prompt = StaticRenderer(["[ Presiona ENTER o ESPACIO para empezar ]"])
 
             x_title = max(1, (screen.width - 60) // 2)
@@ -86,7 +86,7 @@ def play_intro_animation():
     except Exception:
         # Fallback si el entorno no admite pantalla completa
         console.rule("[bold cyan]⚔️ RPG TERMINAL ⚔️[/bold cyan]")
-        console.print("[yellow]═══ MEDIAHUB RETRO BATTLE EDITION ═══[/yellow]".center(70))
+        console.print("[yellow]═══ UNIFYSUITE RETRO BATTLE EDITION ═══[/yellow]".center(70))
         try:
             input("\n   Presiona ENTER para empezar...")
         except Exception:

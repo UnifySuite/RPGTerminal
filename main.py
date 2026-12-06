@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 RPGTerminal - Juego RPG por turnos para la terminal
-Integrado en el conglomerado MediaHub
+Integrado en el conglomerado UnifySuite
 """
 import sys
 import os
@@ -10,7 +10,7 @@ import traceback
 
 def _ensure_windows_console():
     """
-    Si el ejecutable fue lanzado desde MediaHub Launcher con DETACHED_PROCESS
+    Si el ejecutable fue lanzado desde UnifySuite Launcher con DETACHED_PROCESS
     (sin consola asociada), crea una nueva ventana de consola interactiva
     y reconecta stdin/stdout/stderr en UTF-8 con soporte ANSI.
     """
@@ -30,7 +30,7 @@ def _ensure_windows_console():
                 sys.stderr = open("CONOUT$", "w", encoding="utf-8", errors="replace")
 
         # Configurar título de ventana y codificación UTF-8 (65001)
-        kernel32.SetConsoleTitleW("RPG Terminal - MediaHub Edition")
+        kernel32.SetConsoleTitleW("RPG Terminal - UnifySuite Edition")
         kernel32.SetConsoleCP(65001)
         kernel32.SetConsoleOutputCP(65001)
 
