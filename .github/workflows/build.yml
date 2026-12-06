@@ -1,4 +1,4 @@
-name: Build and Release UnifySuite-RPGTerminal
+name: Build and Release RPGTerminal
 
 on:
   push:
@@ -68,7 +68,7 @@ jobs:
 
       - name: Compress Build to ZIP
         run: |
-          Compress-Archive -Path "dist\RPGTerminal\*" -DestinationPath "UnifySuite-RPGTerminal.zip" -Force
+          Compress-Archive -Path "dist\RPGTerminal\*" -DestinationPath "RPGTerminal.zip" -Force
 
       - name: Update Inno Setup AppVersion
         shell: pwsh
@@ -90,10 +90,10 @@ jobs:
           UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
           UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "Output\UnifySuite-RPGTerminal-Setup.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "Output\UnifySuite-RPGTerminal-Setup.exe"
+          if (Test-Path "Output\RPGTerminal-Setup.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "Output\RPGTerminal-Setup.exe"
           } else {
-            Write-Error "No se encontró el instalador a firmar: Output\UnifySuite-RPGTerminal-Setup.exe"
+            Write-Error "No se encontró el instalador a firmar: Output\RPGTerminal-Setup.exe"
             exit 1
           }
 
@@ -101,10 +101,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: UnifySuite-RPGTerminal ${{ steps.tag_name.outputs.TAG }}
+          name: RPGTerminal ${{ steps.tag_name.outputs.TAG }}
           files: |
-            UnifySuite-RPGTerminal.zip
-            Output/UnifySuite-RPGTerminal-Setup.exe
+            RPGTerminal.zip
+            Output/RPGTerminal-Setup.exe
           draft: false
           prerelease: false
           generate_release_notes: true

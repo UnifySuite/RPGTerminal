@@ -21,8 +21,8 @@ APP_NAME = "RPG Terminal"
 APP_ID = "rpg_terminal"
 GITHUB_REPO = "UnifySuite/RPGTerminal"
 DEFAULT_VERSION = '1.1.5'
-FALLBACK_SETUP_ASSET = "UnifySuite-RPGTerminal-Setup.exe"
-FALLBACK_ZIP_ASSET = "UnifySuite-RPGTerminal.zip"
+FALLBACK_SETUP_ASSET = "RPGTerminal-Setup.exe"
+FALLBACK_ZIP_ASSET = "RPGTerminal.zip"
 
 API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 RELEASES_LATEST_URL = f"https://github.com/{GITHUB_REPO}/releases/latest"
